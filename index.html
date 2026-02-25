@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Протокол исследования №___</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; line-height: 1.6; }
+        .container { max-width: 700px; background: white; margin: auto; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .section { margin-bottom: 25px; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; }
+        input[type="text"], input[type="number"], input[type="time"], textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        .words-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #ecf0f1; padding: 15px; border-radius: 5px; margin-top: 15px; }
+        .btn { background: #3498db; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 20px; }
+        .btn:hover { background: #2980b9; }
+        #timer { font-size: 20px; color: #e74c3c; font-weight: bold; text-align: center; margin: 15px 0; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="form-container">
+    <h2>ПРОТОКОЛ ИССЛЕДОВАНИЯ №___</h2>
+    <p>Тема: Влияние депривации сна на состояние ЦНС и показатели памяти.</p>
+
+    <div id="part1">
+        <div class="section">
+            <label>Возраст:</label>
+            <input type="number" id="age" required>
+            
+            <label>Пол:</label>
+            <select id="gender" style="width: 100%; padding: 10px;">
+                <option value="М">Мужской</option>
+                <option value="Ж">Женский</option>
+            </select>
+
+            <label>Время отхода ко сну:</label>
+            <input type="time" id="sleep-time">
+
+            <label>Время пробуждения:</label>
+            <input type="time" id="wake-time">
+
+            <label>Фактическая продолжительность сна (в часах):</label>
+            <input type="number" id="duration" step="0.1">
+
+            <label>Качество сна (1-10):</label>
+            <input type="number" min="1" max="10" id="quality">
+
+            <label>Пили ли вы кофе/энергетики за последние 4 часа?</label>
+            <input type="radio" name="stim" value="Да"> Да 
+            <input type="radio" name="stim" value="Нет"> Нет
+
+            <label>Уровень бодрости сейчас (1-10):</label>
+            <input type="number" min="1" max="10" id="energy">
+        </div>
+        <button class="btn" onclick="startTest()">Перейти к тесту слов</button>
+    </div>
+
+    <div id="part2" class="hidden">
+        <h3>Инструкция: У вас есть 3 минуты на запоминание.</h3>
+        <div id="timer">Оставшееся время: 03:00</div>
+        <div class="words-grid" id="words-list">
+            <span>Арбуз</span><span>Зеркало</span><span>Поезд</span><span>Гитара</span><span>Школа</span><span>Облако</span>
+            <span>Монета</span><span>Песок</span><span>Ракета</span><span>Книга</span><span>Окно</span><span>Лампа</span>
+            <span>Сапог</span><span>Ветер</span><span>Дорога</span><span>Береза</span><span>Молот</span><span>Экран</span>
+            <span>Пчела</span><span>Город</span><span>Компас</span><span>Фонарь</span><span>Ручка</span><span>Кольцо</span>
+            <span>Остров</span><span>Письмо</span><span>Трава</span><span>Камень</span><span>Птица</span><span>Якорь</span>
+        </div>
+        <button class="btn" onclick="finishMemo()">Я запомнил раньше (Перейти к ответу)</button>
+    </div>
+
+    <div id="part3" class="hidden">
+        <h3>Запишите все слова, которые удалось вспомнить:</h3>
+        <textarea id="result-words" rows="10" placeholder="Введите слова через запятую или пробел..."></textarea>
+        <button class="btn" onclick="submitFinal()">Завершить исследование</button>
+    </div>
+</div>
+
+<script>
+    let timeLeft = 180; // 3 минуты в секундах
+    let timerInterval;
+
+    function startTest() {
+        document.getElementById('part1').classList.add('hidden');
+        document.getElementById('part2').classList.remove('hidden');
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Оставшееся время: ${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            
+            if (timeLeft <= 0) {
+                finishMemo();
+            }
+        }, 1000);
+    }
+
+    function finishMemo() {
+        clearInterval(timerInterval);
+        document.getElementById('part2').classList.add('hidden');
+        document.getElementById('part3').classList.remove('hidden');
+    }
+
+    function submitFinal() {
+        alert("Спасибо! Данные сохранены локально. В реальном проекте они бы ушли на сервер.");
+        // Здесь можно добавить функцию отправки данных на почту или в базу
+    }
+</script>
+
+</body>
+</html>
